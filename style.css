@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  padding: 5px;
+  min-height: calc(100vh - 10px);
+  background: #050512 url(assets/background.jpg) center / cover fixed;
+  color: white;
+  font-family: Calibri, Candara, "Segoe UI", Optima, Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 1fr min(62.5vh - 12.5px, 100%) 1fr;
+  gap: 15px;
+  align-items: start;
+}
+.info {
+  padding: 10px;
+  background: #0a0a11;
+  opacity: 0.65;
+  border-radius: 15px;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+a { color: white; }
+#left { grid-area: 1 / 1; }
+#game {
+  position: relative;
+  margin-top: 5px;
+  aspect-ratio: 450 / 720;
+  width: 100%;
+}
+canvas { display: block; width: 100%; border-radius: 10px; }
+#loading {
+  position: absolute;
+  inset: 45% 15% auto;
+  text-align: center;
+  padding: 1em;
+  background: #2a2a44;
+  border-radius: 15px;
+}
+button {
+  position: absolute;
+  top: 0;
+  width: 17.067%;
+  aspect-ratio: 4;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  opacity: 0.2;
+}
+#start { left: 0; background: url(assets/start.png) center / cover; }
+#game:not(.playing) #start {
+  width: 56.889%;
+  left: 50%;
+  top: 75%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+#music { right: 0; background: url(assets/music.png) top / 100% auto; }
+#music[aria-pressed=false] { background-position: bottom; }
+button:hover, button:focus-visible, .finished #start { opacity: 1; }
+
+@media (max-width: 950px), (max-aspect-ratio: 6/5) {
+  body { display: block; }
+  #game { width: min(100%, 62.5vh - 12.5px); margin: 5px auto; }
+  .info { max-height: none; margin-top: 15px; }
+}
